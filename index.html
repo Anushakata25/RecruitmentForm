@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<style>
+body{
+     height: 100vh;
+    background-image: url("bgimage.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+}
+.box{
+    background:white;
+    padding:30px;
+    width:300px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    border-radius:8px;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+a{
+    text-decoration:none;
+    color:#007bff;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button onclick="login()">Login</button>
+	<a href="forgot.html">Forgot Password?</a>
+	
+<div id="resetBox" style="display:none; margin-top:15px;">
+    <input type="text" id="resetUser" placeholder="Enter Username"><br><br>
+    <input type="password" id="newPass" placeholder="Enter New Password"><br><br>
+    <button onclick="resetPassword()">Reset Password</button>
+	<p id="resetMsg" style="color:red;"></p>
+
+
+</div>
+
+<script>
+
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxobemxkX8-mivvDOtt2POulSPBMXsz00HmpeA5cibaLMRZjFh4oKmhx7reaTMzq8Go/exec";
+
+function login(){
+
+var email = document.getElementById("loginEmail").value.trim();
+var password = document.getElementById("loginPassword").value.trim();
+
+fetch(WEB_APP_URL,{
+method:"POST",
+body:new URLSearchParams({
+login:"true",
+username:email,
+password:password
+})
+})
+.then(res=>res.json())
+.then(data=>{
+
+console.log(data);
+
+if(data.status === "SUCCESS"){
+
+localStorage.setItem("isLoggedIn","true");
+localStorage.setItem("role", data.role);
+localStorage.setItem("username", email);
+
+if(data.role === "Administrator"){
+window.location.href="admin-sidebar.html";
+}
+else if(data.role === "Recruiter"){
+window.location.href="recruiter-sidebar.html";
+}
+
+}
+else{
+alert("Invalid Email or Password");
+}
+
+})
+.catch(err=>{
+console.log("LOGIN ERROR:",err);
+alert("Login failed");
+});
+
+}
+
+</script>
+</script>
+
+</body>
+</html>

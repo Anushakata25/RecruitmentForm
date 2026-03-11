@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Profile</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        display: flex;
+        background-color: #f4f6f9;
+    }
+body{
+    display:flex;
+    background-color:#f4f6f9;
+    overflow:hidden;
+}
+    
+
+    /* Main Content */
+ .main{
+    margin-left:50px;
+    padding:10px;
+}
+    .page-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .profile-card {
+        display: flex;
+        gap: 20px;
+        background-color: white;
+        padding: 420px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        max-width: 1800px;
+    }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background-color: #e9eef5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: bold;
+        color: #1e73be;
+        position: relative;
+    }
+
+    .edit-icon {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background-color: #1e73be;
+        color: white;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .profile-details p {
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .profile-details strong {
+        color: #333;
+    }
+</style>
+</head>
+
+<body>
+
+
+
+<!-- Main Content -->
+<div class="profile-card">
+    <div class="profile-avatar" id="avatar">
+  
+        <div class="edit-icon" onclick="editProfile()">✎</div>
+    </div>
+
+    <div class="profile-details">
+        <p>
+            <strong>Full Name:</strong>
+            <span id="nameText"></span>
+			<span id="nameText"></span>
+            <input type="text" id="nameInput" style="display:none;">
+
+                                                           
+
+        </p>
+
+        <p>
+            <strong>Email ID:</strong>
+			<span id="emailText"></span>
+            <input type="email" id="emailInput" style="display:none;">
+
+            
+        </p>
+
+        <button id="saveBtn" onclick="saveProfile()" style="display:none; margin-top:10px;">Save</button>
+    </div>
+</div>
+<div class="page-header">
+    <h2 id="nameHeader"></h2>
+    <p id="emailHeader"></p>
+</div>
+<script>
+
+
+// Check login
+if(localStorage.getItem("isLoggedIn") !== "true"){
+    window.location.href = "login.html";
+}
+
+window.onload = function(){
+
+    var email = localStorage.getItem("username");
+    var name = localStorage.getItem("fullname");
+
+    if(email){
+
+        // If no saved name, use email before @
+        if(!name){
+            name = email.split("@")[0];
+        }
+
+        document.getElementById("nameText").innerText = name;
+        document.getElementById("emailText").innerText = email;
+
+        document.getElementById("nameInput").value = name;
+        document.getElementById("emailInput").value = email;
+
+        // Avatar first letter
+        document.getElementById("avatar").innerText = name.charAt(0).toUpperCase();
+    }
+};
+
+function editProfile(){
+
+    document.getElementById("nameText").style.display = "none";
+    document.getElementById("emailText").style.display = "none";
+
+    document.getElementById("nameInput").style.display = "inline";
+    document.getElementById("emailInput").style.display = "inline";
+
+    document.getElementById("saveBtn").style.display = "inline-block";
+}
+
+function saveProfile(){
+
+    var newName = document.getElementById("nameInput").value;
+    var newEmail = document.getElementById("emailInput").value;
+
+    // Save to localStorage
+    localStorage.setItem("fullname", newName);
+    localStorage.setItem("username", newEmail);
+
+    // Update UI
+    document.getElementById("nameText").innerText = newName;
+    document.getElementById("emailText").innerText = newEmail;
+
+    document.getElementById("avatar").innerText = newName.charAt(0).toUpperCase();
+
+    document.getElementById("nameText").style.display = "inline";
+    document.getElementById("emailText").style.display = "inline";
+
+    document.getElementById("nameInput").style.display = "none";
+    document.getElementById("emailInput").style.display = "none";
+
+    document.getElementById("saveBtn").style.display = "none";
+
+    alert("Profile Updated Successfully ✅");
+}
+
+</script>
+
+
+</body>
+</html>

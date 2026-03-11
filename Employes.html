@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employees Dashboard</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+}
+
+
+/* Main Content */
+.main{
+    margin-left:50px;
+    padding:10px;
+}
+
+/* Header */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.add-btn{
+    padding:8px 14px;
+    background:#1976d2;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.add-btn:hover{
+    background:#0d47a1;
+}
+
+/* Cards */
+.cards{
+    display:flex;
+    gap:20px;
+    margin-top:20px;
+}
+
+.card{
+    flex:1;
+    padding:20px;
+    border-radius:12px;
+    background:white;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card.blue{ background:#e3f2fd; }
+.card.green{ background:#e8f5e9; }
+.card.orange{ background:#fff3e0; }
+
+.card h3{
+    margin:5px 0 0 0;
+    font-size:28px;
+}
+
+/* Filters */
+.filters{
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.filters input, .filters select{
+    padding:8px;
+}
+
+/* Table */
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 2px 6px rgba(0,0,0,0.08);
+}
+
+th,td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    font-size:14px;
+}
+
+th{
+    background:#f1f1f1;
+}
+
+/* Status */
+.status{
+    padding:4px 8px;
+    border-radius:5px;
+    font-size:12px;
+    color:white;
+}
+
+.completed{ background:green; }
+.inprogress{ background:#1976d2; }
+.cancelled{ background:red; }
+
+/* Action Buttons */
+.action-btn{
+    padding:4px 6px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    font-size:12px;
+}
+
+.edit{ background:#1976d2; color:white; }
+.delete{ background:red; color:white; }
+.table-scroll{
+    width:100%;
+    height:300px;
+    overflow-x:auto;
+    overflow-y:auto;
+    border:1px solid #ccc;
+}
+
+#dataTable{
+    border-collapse:collapse;
+    min-width:1800px;
+    background:white;
+}
+
+#dataTable th,
+#dataTable td{
+    border:1px solid #ccc;
+    padding:8px;
+    white-space:nowrap;
+}
+
+#dataTable thead th{
+    position:sticky;
+    top:0;
+    background:#1a73e8;
+    color:white;
+}width: 100%;
+  height:80vh; 
+  overflow-x: auto;  
+  overflow-y: auto;  
+  border: 1px solid #ccc;
+}
+
+table {
+  width: max-content; 
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  white-space: nowrap;
+}
+/* Sticky top header */
+.page-header{
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+    z-index: 100;
+}
+
+/* Table container scroll */
+.table-container{
+    width:100%;
+    height:500px;
+    overflow:auto;
+    border:1px solid #ddd;
+}
+
+/* Table style */
+table{
+    width:100%;
+    min-width:1000px;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:10px;
+    border:1px solid #ddd;
+}
+
+thead{
+    background:#1976d2;
+    color:white;
+    position:sticky;
+    top:0;
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="main">
+
+<div class="header">
+    <h1>Employes Details</h1>
+    <button class="add-btn" onclick="window.location.href='Recruiter2.html'">
+  + Add New Employee
+</button>
+</div>
+
+<div class="cards">
+    <div class="card blue">
+        <p>Total Employes</p>
+        <h3 id="totalEmployees">0</h3>
+    </div>
+
+</div>
+
+<div class="filters">
+    <select id="statusFilter" onchange="loadEmployees()">
+        <option value="">Select Status</option>
+        <option value="Pending">Pending</option>
+        <option value="Submitted">Submitted</option>
+        <option value="Approved">Approved</option>
+		<option value="Rejected">Rejected</option>
+    </select>
+
+    <input type="text" id="searchInput" placeholder="Search Employees..." onkeyup="loadEmployees()">
+	
+	<label><b>From Date:</b></label>
+	<input type="date" id="fromDate" onchange="loadEmployees()">
+	<label style="margin-left:20px;"><b>To Date:</b></label>
+    <input type="date" id="toDate" onchange="loadEmployees()">
+	
+</div>
+
+<button onclick="exportToExcel()" 
+style="padding:8px 15px;background:#1a73e8;color:white;border:none;border-radius:5px;cursor:pointer;">
+Export Excel
+</button>
+
+
+<div class="table-scroll">
+<table id="dataTable">
+  <thead>
+    <tr>
+      <th>Candidate ID</th>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Mobile No</th>
+      <th>Email</th>
+      <th>Country</th>
+      <th>State</th>
+      <th>City</th>
+      <th>Zip Code</th>
+      <th>Job ID</th>
+      <th>Job Title</th>
+      <th>Client</th>
+      <th>Industry/Domain</th>
+      <th>Visa Status</th>
+      <th>Employment Type</th>
+      <th>Recruiter</th>
+      <th>Pay Rate</th>
+      <th>Bill Rate</th>
+      <th>Total Experience</th>
+      <th>Primary Skills</th>
+      <th>Secondary Skills</th>
+      <th>Submitted Date</th>
+      <th>Submitted Status</th>
+      <th>Interview Schedule Date</th>
+      <th>Interview Feedback</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxobemxkX8-mivvDOtt2POulSPBMXsz00HmpeA5cibaLMRZjFh4oKmhx7reaTMzq8Go/exec";
+let allData = [];
+
+window.onload = function () {
+  fetch(API_URL)
+    .then(response => response.json())
+    .then(data => {
+      allData = data;
+      loadEmployees();
+    });
+};
+
+function loadEmployees() {
+  const table = document.getElementById("tableBody");
+  const searchText = document.getElementById("searchInput").value.toLowerCase();
+  const statusFilter = document.getElementById("statusFilter").value;
+  const fromDate = document.getElementById("fromDate").value;
+  const toDate = document.getElementById("toDate").value;
+
+  table.innerHTML = "";
+
+  let filteredData = allData.filter(row => {
+
+    const matchesSearch = Object.values(row).some(value =>
+      String(value).toLowerCase().includes(searchText)
+    );
+
+    const matchesStatus =
+      statusFilter === "" || row["Submission Status"] === statusFilter;
+
+    // Date filter
+    const submittedDate = row["Submitted Date"] ? new Date(row["Submitted Date"]) : null;
+    let matchesDate = true;
+
+    if (fromDate) {
+      matchesDate = submittedDate >= new Date(fromDate);
+    }
+
+    if (toDate) {
+      matchesDate = matchesDate && submittedDate <= new Date(toDate);
+    }
+
+    return matchesSearch && matchesStatus && matchesDate;
+  });
+
+  filteredData.forEach(p => {
+    table.innerHTML += `
+      <tr>
+        <td>${p["Candidate ID"] || ""}</td>
+        <td>${p["First Name"] || ""}</td>
+        <td>${p["Last Name"] || ""}</td>
+        <td>${p["Mobile No"] || ""}</td>
+        <td>${p["Email"] || ""}</td>
+        <td>${p["Country"] || ""}</td>
+        <td>${p["State"] || ""}</td>
+        <td>${p["City"] || ""}</td>
+        <td>${p["Zip Code"] || ""}</td>
+        <td>${p["Job ID"] || ""}</td>
+        <td>${p["Job Title"] || ""}</td>
+        <td>${p["Client"] || ""}</td>
+        <td>${p["Industry/Domain"] || ""}</td>
+        <td>${p["Visa Status"] || ""}</td>
+        <td>${p["Employment Type"] || ""}</td>
+        <td>${p["Recruiter"] || ""}</td>
+        <td>${p["Pay Rate"] || ""}</td>
+        <td>${p["Bill Rate"] || ""}</td>
+        <td>${p["Total Experience"] || ""}</td>
+        <td>${p["Primary Skills"] || ""}</td>
+        <td>${p["Secondary Skills"] || ""}</td>
+        <td>${p["Submitted Date"] || ""}</td>
+        <td>${p["Submission Status"] || ""}</td>
+        <td>${p["Interview Schedule Date"] || ""}</td>
+        <td>${p["Interview Feedback"] || ""}</td>
+        <td>${p["Note"] || ""}</td>
+      </tr>
+    `;
+  });
+
+  document.getElementById("totalEmployees").innerText = filteredData.length;
+}
+function exportToExcel() {
+
+    fetch("https://script.google.com/macros/s/AKfycbxobemxkX8-mivvDOtt2POulSPBMXsz00HmpeA5cibaLMRZjFh4oKmhx7reaTMzq8Go/exec")
+    .then(response => response.json())
+    .then(data => {
+
+        if(data.length === 0){
+            alert("No data available");
+            return;
+        }
+
+        // Convert JSON to worksheet
+        const worksheet = XLSX.utils.json_to_sheet(data);
+
+        // Create workbook
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Employees");
+
+        // Download file
+        XLSX.writeFile(workbook, "Employees_Data.xlsx");
+    })
+    .catch(error => {
+        console.error("Export error:", error);
+        alert("Error exporting data");
+    });
+}
+
+</script>
+</body>
+</html>
